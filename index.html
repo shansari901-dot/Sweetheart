@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dil Ki Baat - Romantic Companion</title>
+  <style>
+    :root {
+      --bg: #120914;
+      --card: #1f1123;
+      --card-hover: #2c1831;
+      --accent: #ff4d79;
+      --accent-soft: #ff85a2;
+      --text: #fceef2;
+      --muted: #c9a7b3;
+      --border: #3d2144;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #2e1130, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 18px;
+      background: rgba(31, 17, 35, 0.7);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      background: linear-gradient(90deg, #ff4d79, #ffb3c6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 15px rgba(255, 77, 121, 0.35);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mood Grid */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mood-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .mood-btn:hover, .mood-btn.selected {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .mood-result {
+      background: linear-gradient(145deg, #2b142e, #1a0d1d);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .mood-result h3 {
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    .mood-result ul {
+      margin-left: 18px;
+      margin-top: 8px;
+      color: #f4dce3;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-soft);
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      padding-right: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: rgba(255, 77, 121, 0.18);
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 77, 121, 0.3);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Emoji & Gift Grid */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Random Generator Button */
+    .surprise-box {
+      background: linear-gradient(135deg, #ff4d79, #9b1d4e);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .surprise-btn {
+      background: #fff;
+      color: #9b1d4e;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    #surpriseText {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>❤️ Dil Ki Baat (For Us)</h1>
+    <p>Unka mood samjho, ruthne par manao, aur pyar ko aur haseen banao</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Quick Surprise -->
+    <div class="surprise-box">
+      <div><strong>💌 Aaj ka Special Message</strong></div>
+      <div id="surpriseText">"Batao aaj kaisa lag raha hai? Click karo ek pyari line ke liye..."</div>
+      <button class="surprise-btn" onclick="generateSurprise()">Naya Message Nikalo</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('mood', this)">🧠 Mood Decoder</button>
+      <button class="tab-btn" onclick="openTab('manana', this)">🥺 Manane ke Tarike</button>
+      <button class="tab-btn" onclick="openTab('sunna', this)">✨ Kya Sunna Pasand Hai</button>
+      <button class="tab-btn" onclick="openTab('romantic', this)">❤️ Romantic Baatein</button>
+      <button class="tab-btn" onclick="openTab('flirty', this)">😉 Flirty & Cheeky (18+)</button>
+      <button class="tab-btn" onclick="openTab('gifts', this)">🎁 Gifts & Emojis</button>
+    </div>
+
+    <!-- 1. Mood Decoder -->
+    <div id="mood" class="section active">
+      <h2 class="section-title">Unke mood ke hisab se jaane wo kya chahti hain:</h2>
+      <div class="mood-grid">
+        <button class="mood-btn" onclick="showMood('angry', this)">😠 Gussa / Naraz</button>
+        <button class="mood-btn" onclick="showMood('sad', this)">😔 Udaas / Chup</button>
+        <button class="mood-btn" onclick="showMood('romantic', this)">🥰 Romantic Mood</button>
+        <button class="mood-btn" onclick="showMood('tired', this)">😴 Thaki Hui</button>
+        <button class="mood-btn" onclick="showMood('jealous', this)">😒 Thodi Jealous</button>
+        <button class="mood-btn" onclick="showMood('playful', this)">😜 Shararati / Fun</button>
+      </div>
+      <div id="moodResult" class="mood-result"></div>
+    </div>
+
+    <!-- 2. Manane ke Tarike -->
+    <div id="manana" class="section">
+      <h2 class="section-title">🥺 Ruth jaye to jaldi kaise manaye?</h2>
+      <div class="card">
+        <span class="badge">Rule #1 - Ego Chhodo</span>
+        <p>"Maana galti meri thi, lekin tumhara gussa mere liye bhaari pad raha hai. Ab ek choti si smile de do na, warna mera dil nahi lagega."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Rule #2 - Cute Request</span>
+        <p>"Gussa karna tumhara haq hai, lekin zyada der gussa mat raho na... tumhare bina sab suna lagta hai. Batao kaun si chocolate ya food order karu?"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Rule #3 - Emotional Touch</span>
+        <p>"Main tumse ladne ke liye nahi, tumse pyar karne ke liye aaya hoon. I'm really sorry jaan, please mujhe maaf kar do."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Pro Tips (Action)</span>
+        <p>
+          • Agar wo kahe <b>"Kuch nahi, chhodo"</b> to bilkul mat chhodo—pyar se dobara pucho.<br>
+          • Turant solution dene se pehle unki puri baat dhyan se suno.<br>
+          • Voice note bhejo; text se zyada aawaz ka asar hota hai.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3. Kya Sunna Pasand Hai -->
+    <div id="sunna" class="section">
+      <h2 class="section-title">✨ Ladkiyon ko kya sunna sabse achha lagta hai?</h2>
+      <div class="card">
+        <span class="badge">Reassurance (Bharosa)</span>
+        <p>"Koi bhi situation ho, main hamesha tumhare saath hoon. Tumhe akela feel karne ki zarurat nahi."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Tarif (Details Notice Karna)</span>
+        <p>"Aaj tumhari aawaz / smile badi pyari lag rahi hai. Tumne jo pehna hai usme aur bhi khoobsurat lag rahi ho."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Importance</span>
+        <p>"Din bhar kitna bhi kaam ho, sabse pehle aur sabse aakhir mein tumhari hi yaad aati hai."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Care</span>
+        <p>"Khaana khaya? Paani piya? Thoda aaram kar lo, apna khayal rakhna mere liye sabse zaruri hai."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+    </div>
+
+    <!-- 4. Romantic Baatein -->
+    <div id="romantic" class="section">
+      <h2 class="section-title">❤️ Dil Jeet Lene Wali Romantic Baatein</h2>
+      <div class="card">
+        <span class="badge">Deep Love</span>
+        <p>"Tum meri aadat nahi, meri zarurat ban chuki ho. Har din tumse baat kiye bina adhoora lagta hai."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Cute Shayari</span>
+        <p>"Log kehte hain chand sabse khoobsurat hai, shayad unhone tumhe haste hue nahi dekha."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Future Vibe</span>
+        <p>"Mujhe bas ek hi khwahish hai—zindagi ke har chhote-bade safar mein tumhara haath mere haath mein ho."</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+    </div>
+
+    <!-- 5. Flirty & Cheeky (Double Meaning / Adult Hint) -->
+    <div id="flirty" class="section">
+      <h2 class="section-title">😉 Flirty, Naughty & Double-Meaning Jokes</h2>
+      <div class="card">
+        <span class="badge">Cheeky Flirt</span>
+        <p>"Doctor ne mujhe mitha khane se mana kiya hai... par tumhare hothon ka kya karu, unse zyada mitha to kuch hai hi nahi! 😏💋"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Double Meaning Fun</span>
+        <p>"Tumhare saath ludo nahi khelna mujhe... kyunki tum hamesha mujhe 'ghusne' nahi deti (meri goti ko ghar mein)! 😂"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Naughty Line</span>
+        <p>"Aaj mausam bada romantic hai... soch raha hoon tumhe itna tight hug karu ki tumhari saans bhi mere paas aa kar ruke. 🔥😉"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Teasing Joke</span>
+        <p>"Ladki: 'Tum bahut tez ho!'<br>Main: 'Abhi kaha jaan, abhi to maine speed badhayi hi nahi hai!' 😜🔥"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+      <div class="card">
+        <span class="badge">Late Night Vibe</span>
+        <p>"Sone ja rahi ho? Accha ek kaam karo, kambal mein thodi jagah bana lo... khwab mein hi sahi, aaj raat poora haq jatane aa raha hoon. 😘🌙"</p>
+        <button class="copy-btn" onclick="copyText(this)">Copy Line</button>
+      </div>
+    </div>
+
+    <!-- 6. Gifts & Emojis -->
+    <div id="gifts" class="section">
+      <h2 class="section-title">🎁 Best Gift Ideas & Romantic Emojis</h2>
+      <div class="mini-grid">
+        <div class="card">
+          <span class="badge">Emoji Combos</span>
+          <p>❤️‍🔥😘🫂 — Deep Love & Hug</p>
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+        </div>
+        <div class="card">
+          <span class="badge">Emoji Combos</span>
+          <p>😏🔥💋🌙 — Late Night Flirt</p>
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+        </div>
+        <div class="card">
+          <span class="badge">Emoji Combos</span>
+          <p>🥺👉👈🍫❤️ — Manane ke liye</p>
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+        </div>
+        <div class="card">
+          <span class="badge">Budget Gift Ideas</span>
+          <p>• Unki favourite chocolate/jhumka<br>• Ek handwritten love letter<br>• Cute teddy ya keychain</p>
+        </div>
+        <div class="card">
+          <span class="badge">Special Gift Ideas</span>
+          <p>• Matching couple bracelet/ring<br>• Perfume jo unki pasand ka ho<br>• Surprise dinner ya photo frame</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Copy ho gaya! Ab bhej do ❤️</div>
+
+  <script>
+    // Tab Switching
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Mood Decoder Data
+    const moodData = {
+      angry: {
+        title: "😠 Wo Gussa/Naraz Hai — Wo Kya Chahti Hai?",
+        desc: "Wo sirf itna chahti hai ki aap unki feeling ko samjhein aur bina behas kiye unhe manayein.",
+        tips: [
+          "Apni safai dene se pehle sorry bol do.",
+          "Unki baat poori suno, beech mein mat toko.",
+          "Pyaar se bolo: 'Chhodo na gussa, ek smile de do.'"
+        ]
+      },
+      sad: {
+        title: "😔 Wo Udaas/Chup Hai — Wo Kya Chahti Hai?",
+        desc: "Is waqt unhe lecture ya advice nahi, bas ek sukoon bhara saath (emotional support) chahiye.",
+        tips: [
+          "Pucho: 'Bolo jaan, kya hua? Main sun raha hoon.'",
+          "Ek tight hug (ya virtual hug 🫂) bhejo.",
+          "Unka mood halka karne ke liye unki pasandida baat chedo."
+        ]
+      },
+      romantic: {
+        title: "🥰 Romantic Mood — Wo Kya Chahti Hai?",
+        desc: "Wo chahti hai ki aap unhe special feel karwayein aur khul kar pyar ka izhaar karein.",
+        tips: [
+          "Unki aankhon, aawaz ya smile ki tarif karo.",
+          "Dheemi aur pyari aawaz mein call ya voice note bhejo.",
+          "Koi flirty ya deep romantic line share karo."
+        ]
+      },
+      tired: {
+        title: "😴 Wo Thaki Hui Hai — Wo Kya Chahti Hai?",
+        desc: "Aaram aur aapki care. Zyada sawal-jawab na karke unhe relax feel karwao.",
+        tips: [
+          "Bolo: 'Aaj bahut kaam kiya na? Thoda so jao, baad mein baat karenge.'",
+          "Unke liye kuch achha food mangwa sakte ho.",
+          "Bas itna yaad dilao ki aap unka khayal rakhte ho."
+        ]
+      },
+      jealous: {
+        title: "😒 Thodi Jealous Hai — Wo Kya Chahti Hai?",
+        desc: "Wo sirf apna haq jata rahi hai aur reassurance (bharosa) chahti hai ki wahi aapki #1 hain.",
+        tips: [
+          "Hasi mein mat udao, unhe assure karo ki sirf wahi special hain.",
+          "Bolo: 'Pagal ho kya? Mere liye tumse zyada koi important nahi.'",
+          "Unhe extra attention do."
+        ]
+      },
+      playful: {
+        title: "😜 Shararati Mood — Wo Kya Chahti Hai?",
+        desc: "Masti, teasing, aur halki-phulki flirt! Is waqt boring baatein bilkul mat karo.",
+        tips: [
+          "Flirty & Cheeky (18+) tab se ek joke bhejo.",
+          "Unhe pyar se chhedo (tease karo).",
+          "Cute nicknames use karo."
+        ]
+      }
+    };
+
+    function showMood(mood, btn) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const data = moodData[mood];
+      const box = document.getElementById('moodResult');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <h3>${data.title}</h3>
+        <p>${data.desc}</p>
+        <ul>
+          ${data.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // Surprise Messages
+    const surprises = [
+      "Tum jab hasti ho na, toh lagta hai meri poori duniya roshan ho gayi. ❤️",
+      "Aaj ka din tabhi complete hoga jab tum ek pyari si selfie bhejogi. 😘",
+      "Kisi ne pucha 'sukoon' kya hota hai... maine tumhara naam le liya. ✨",
+      "Thoda gussa kam karo aur mere kareeb aa jao... hug pending hai! 🫂",
+      "Sach bataun? Tumhare bina phone chalane ka bhi mann nahi karta. 💕",
+      "Aaj raat khwab mein milna... kyunki haqeeqat mein toh tum bhaav kha rahi ho! 😜"
+    ];
+
+    function generateSurprise() {
+      const random = surprises[Math.floor(Math.random() * surprises.length)];
+      document.getElementById('surpriseText').innerText = `"${random}"`;
+    }
+
+    // Copy to Clipboard
+    function copyText(btn) {
+      const text = btn.parentElement.querySelector('p').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>
